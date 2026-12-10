@@ -4,7 +4,6 @@
     <TargetFramework>netstandard2.0</TargetFramework>
     <RootNamespace>s2industries.ZUGFeRD.Render</RootNamespace>
 	<PreserveCompilationContext>true</PreserveCompilationContext>
-	<Version>18.0.0</Version>
 	<Copyright>STwo Industries GmbH, 2026</Copyright>
 	<Company>STwo Industries GmbH</Company>
   </PropertyGroup>
@@ -15,7 +14,23 @@
 
   <ItemGroup>
     <PackageReference Include="Scriban" Version="7.2.2" />
-    <PackageReference Include="ZUGFeRD-csharp" Version="18.0.0" />
+    <ProjectReference Include="..\ZUGFeRD\ZUGFeRD.csproj" />
   </ItemGroup>
 
+  <PropertyGroup>
+    <PackageId>WHCOM.ZUGFeRD.Render</PackageId>
+    <Version>18.0.0</Version>
+    <Authors>Stephan Stapel; WHCOM contributors</Authors>
+    <RepositoryUrl>https://github.com/wh-spc/ZUGFeRD-csharp</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/wh-spc/ZUGFeRD-csharp</PackageProjectUrl>
+    <Description>Render module of the WHCOM ZUGFeRD-csharp fork, based on the original project by Stephan Stapel.</Description>
+    <PackageReleaseNotes>Initial WHCOM packaging. Uses the WHCOM core package.</PackageReleaseNotes>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 </Project>

@@ -1,0 +1,64 @@
+name: Publish NuGet packages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.repository == 'wh-spc/ZUGFeRD-csharp' && github.ref == 'refs/heads/master'
+    runs-on: windows-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Test libraries
+        shell: pwsh
+        run: |
+          foreach ($project in @('ZUGFeRD.Test', 'ZUGFeRD.PDF.Test')) {
+            dotnet test "$project/$project.csproj" -c Release
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Build sample applications
+        shell: pwsh
+        run: |
+          foreach ($project in @('ZUGFeRD.Excel.Test', 'ZUGFeRD.Render.Demo')) {
+            dotnet build "$project/$project.csproj" -c Release
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Pack libraries
+        shell: pwsh
+        run: |
+          foreach ($project in @('ZUGFeRD', 'ZUGFeRD.PDF', 'ZUGFeRD.Render', 'ZUGFeRD.Excel')) {
+            dotnet pack "$project/$project.csproj" -c Release -o artifacts -p:GeneratePackageOnBuild=false
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Upload packages for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuget-packages
+          path: artifacts/*nupkg
+          if-no-files-found: error
+      - name: Publish to GitHub Packages
+        env:
+          NUGET_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          # Publish the core package before its dependents. Re-running can finish a partial upload.
+          $packages = @('WHCOM.ZUGFeRD', 'WHCOM.ZUGFeRD.PDF', 'WHCOM.ZUGFeRD.Render', 'WHCOM.ZUGFeRD.Excel')
+          foreach ($id in $packages) {
+            $project = $id.Replace('WHCOM.', '')
+            $version = dotnet msbuild "$project/$project.csproj" -getProperty:PackageVersion
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $version = $version.Trim()
+            dotnet nuget push "artifacts/$id.$version.nupkg" --source "https://nuget.pkg.github.com/wh-spc/index.json" --api-key "$env:NUGET_AUTH_TOKEN" --no-symbols --skip-duplicate
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }

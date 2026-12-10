@@ -1,3 +1,19 @@
+# WHCOM ZUGFeRD fork
+
+This repository is an independent fork of ZUGFeRD-csharp by Stephan Stapel.
+The packages `WHCOM.ZUGFeRD`, `WHCOM.ZUGFeRD.PDF`, `WHCOM.ZUGFeRD.Render` and
+`WHCOM.ZUGFeRD.Excel` are distributed through GitHub Packages.
+Namespaces and assembly identity remain unchanged. Do not reference the original
+`ZUGFeRD-csharp` package alongside this fork in the same application.
+
+See [package build and publishing instructions](docs/github-packages.md).
+The upstream license and copyright notices are retained.
+
+---
+
+The following is the original upstream project information; its maintenance notice
+refers to upstream, not to the publication of this fork.
+
 ## Maintenance ends on November 30, 2026
 
 ZUGFeRD-csharp is entering its final maintenance phase. My maintenance of this project will end on November 30, 2026.

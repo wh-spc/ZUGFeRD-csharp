@@ -13,4 +13,19 @@
     <ProjectReference Include="..\ZUGFeRD\ZUGFeRD.csproj" />
   </ItemGroup>
 
+  <PropertyGroup>
+    <PackageId>WHCOM.ZUGFeRD.Excel</PackageId>
+    <Authors>Stephan Stapel; WHCOM contributors</Authors>
+    <RepositoryUrl>https://github.com/wh-spc/ZUGFeRD-csharp</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/wh-spc/ZUGFeRD-csharp</PackageProjectUrl>
+    <Description>Excel module of the WHCOM ZUGFeRD-csharp fork, based on the original project by Stephan Stapel.</Description>
+    <PackageReleaseNotes>Initial WHCOM packaging. Uses the WHCOM core package.</PackageReleaseNotes>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 </Project>
