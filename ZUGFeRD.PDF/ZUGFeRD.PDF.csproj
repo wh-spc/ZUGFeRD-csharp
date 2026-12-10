@@ -1,13 +1,9 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFrameworks>netstandard2.0;netstandard2.1;net462;net480;net8.0</TargetFrameworks>
-    <Authors>Stephan Stapel</Authors>
     <Company>STwo Industries GmbH</Company>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <PackageId>ZUGFeRD.PDF-csharp</PackageId>
-    <PackageReadmeFile></PackageReadmeFile>
-    <RepositoryUrl>https://github.com/stephanstapel/ZUGFeRD-csharp/</RepositoryUrl>
     <UserSecretsId>ceeaa3c6-7c48-4061-b8f6-da26a9de5879</UserSecretsId>
     <RepositoryType>git</RepositoryType>
     <IncludeSymbols>True</IncludeSymbols>
@@ -16,16 +12,9 @@
 	<EmbedUntrackedSources>true</EmbedUntrackedSources>
 	<ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>	
     <RootNamespace>s2industries.ZUGFeRD.PDF</RootNamespace>	
-    <Version>18.0.1</Version>	
-    <PackageReleaseNotes>18.0.1
-Depreciation notice</PackageReleaseNotes>	
     <AssemblyName>s2industries.ZUGFeRD.PDF</AssemblyName>	
-    <AssemblyVersion>18.0.1</AssemblyVersion>	
-    <Description>Open-source .NET library for reading and creating ZUGFeRD, Factur-X and XRechnung documents. Maintainer support ends on November 30, 2026. From December 1, 2026, this package will be deprecated (Legacy). Existing versions remain available under their existing open-source license. 
-Active development continues in FactoorSharp, the commercial successor: https://www.factoorsharp.de</Description>
+    <AssemblyVersion>18.0.1</AssemblyVersion>
     <Copyright>STwo Industries GmbH, 2026</Copyright>
-    <PackageProjectUrl>https://github.com/stephanstapel/ZUGFeRD-csharp/</PackageProjectUrl>
-    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <SignAssembly>True</SignAssembly>
     <AssemblyOriginatorKeyFile>ZUGFeRD.PDF.snk</AssemblyOriginatorKeyFile>
   </PropertyGroup>
@@ -43,7 +32,7 @@ Active development continues in FactoorSharp, the commercial successor: https://
 
   <ItemGroup>
     <PackageReference Include="PDFsharp-extended" Version="1.3.0" />	  
-	  <PackageReference Include="ZUGFeRD-csharp" Version="18.0.1" />
+	  <ProjectReference Include="..\ZUGFeRD\ZUGFeRD.csproj" />
   </ItemGroup>
 
 	<!-- netstandard: minimal & stabil -->
@@ -72,4 +61,20 @@ Active development continues in FactoorSharp, the commercial successor: https://
     </AssemblyAttribute>
   </ItemGroup>
 
+  <PropertyGroup>
+    <PackageId>WHCOM.ZUGFeRD.PDF</PackageId>
+    <Version>18.0.1</Version>
+    <Authors>Stephan Stapel; WHCOM contributors</Authors>
+    <RepositoryUrl>https://github.com/wh-spc/ZUGFeRD-csharp</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/wh-spc/ZUGFeRD-csharp</PackageProjectUrl>
+    <Description>PDF module of the WHCOM ZUGFeRD-csharp fork, based on the original project by Stephan Stapel.</Description>
+    <PackageReleaseNotes>Initial WHCOM packaging. Uses the WHCOM core package.</PackageReleaseNotes>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 </Project>
